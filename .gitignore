@@ -1,0 +1,18 @@
+# dependencies & builds
+node_modules
+dist
+*.tsbuildinfo
+
+# secrets: never commit (the API key lives here)
+.env
+.env.*
+!.env.example
+
+# server data cache (regenerated at runtime)
+server/.cache
+
+# local tooling / OS noise
+.claude
+*.log
+.DS_Store
+Thumbs.db
