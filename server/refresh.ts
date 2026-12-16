@@ -93,7 +93,7 @@ async function refreshFromRss(): Promise<number> {
 
 const jobs: Record<DatasetName, () => Promise<Result>> = {
   async channel() {
-    if (!config.hasApiKey) throw new UpstreamError('Subscriber and view counts need a YouTube Data API key (YT_API_KEY)', 0, 'noKey');
+    if (!config.hasApiKey) throw new UpstreamError('Subscriber and view counts need a YouTube Data API key (YOUTUBE_API_KEY)', 0, 'noKey');
     const { info } = await getChannel(config.channelId);
     const prev = store.channel;
     store.channel = info;
@@ -146,7 +146,7 @@ const jobs: Record<DatasetName, () => Promise<Result>> = {
   },
 
   async library() {
-    if (!config.hasApiKey) throw new UpstreamError('Full library needs a YouTube Data API key (YT_API_KEY)', 0, 'noKey');
+    if (!config.hasApiKey) throw new UpstreamError('Full library needs a YouTube Data API key (YOUTUBE_API_KEY)', 0, 'noKey');
     const [uploads, shorts] = await Promise.all([getPlaylistIds(PL.uploads, config.maxLibrary), fetchShortIds(config.maxLibrary)]);
     if (shorts) {
       store.shortsDetection = 'youtube-playlist';
@@ -215,7 +215,7 @@ export function run(name: DatasetName): Promise<void> {
 }
 
 export async function start() {
-  log('server', config.hasApiKey ? 'YouTube Data API key found: live API mode' : 'No YT_API_KEY: keyless RSS mode (no subscriber/view counts)');
+  log('server', config.hasApiKey ? 'YouTube Data API key found: live API mode' : 'No YOUTUBE_API_KEY: keyless RSS mode (no subscriber/view counts)');
   // Initial pass, in order, so the first page view already has data.
   await run('channel');
   if (config.hasApiKey && !store.libraryComplete) await run('library');

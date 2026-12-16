@@ -50,7 +50,7 @@ The key is read only by the Node server (`server/config.ts`). It is never sent t
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| **`YT_API_KEY`** | *(none)* | YouTube Data API v3 key. Enables subscribers, channel views, video count, likes, durations and the full library. |
+| **`YOUTUBE_API_KEY`** (or `YT_API_KEY`) | *(none)* | YouTube Data API v3 key. Enables subscribers, channel views, video count, likes, durations and the full library. |
 | `PORT` | `8787` | Port for `npm start` |
 | `HOST` | `0.0.0.0` | Interface to bind |
 | `YT_CHANNEL_ID` | `UCtQ_9aZaGvAaCeeVXLh2qnQ` | Milo's channel |
@@ -97,7 +97,22 @@ YouTube gives each project **10,000 units a day**. Every call this server makes 
 - **Keyless mode** has no subscriber or channel-view figures at all. The RSS feeds don't include them, and the site doesn't guess.
 - **Hidden values:** if the creator hides likes on a video, or hides the subscriber count, the site shows that value as hidden.
 
-## Deploying
+## Deploying to Cloudflare Pages (recommended)
+
+The `functions/` folder is a Cloudflare Pages Functions backend that serves the same `/api/*` routes as the Node server. Shared code lives in `edge/`.
+
+| Pages setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Secret (Settings → Variables and Secrets → Production) | **`YOUTUBE_API_KEY`**, read as `context.env.YOUTUBE_API_KEY` |
+| Optional KV binding | `YT_CACHE`, a single cache shared by every data center (otherwise each data center uses its own Cloudflare cache) |
+
+Pages Functions don't run in the background, so there's no scheduler. Each dataset (subscribers, new uploads, video stats, library) is cached at Cloudflare. A request always gets the cached copy right away. Once a copy is older than its interval (5 min, 5 min, 10 min, 60 min), one background refresh fetches new data from YouTube. If YouTube fails, the last good copy stays and retries back off. Without the secret, the API falls back to the keyless RSS mode.
+
+Test locally on Cloudflare's runtime: put `YOUTUBE_API_KEY=…` in `.dev.vars` (git-ignored), then run `npm run build && npm run dev:cf`.
+
+## Deploying as a Node server
 
 Run it anywhere that keeps a Node 24 process running: a VPS, Render, Railway, Fly.io, or a container. Then:
 

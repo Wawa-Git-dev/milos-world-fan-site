@@ -9,7 +9,8 @@ const num = (name: string, fallback: number, min: number) => {
   return Number.isFinite(n) && n >= min ? n : fallback;
 };
 
-const apiKey = (process.env.YT_API_KEY ?? '').trim();
+// YOUTUBE_API_KEY matches the Cloudflare secret name; YT_API_KEY still works
+const apiKey = (process.env.YOUTUBE_API_KEY || process.env.YT_API_KEY || '').trim();
 
 export const config = {
   root,

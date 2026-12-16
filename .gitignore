@@ -5,6 +5,7 @@ dist
 
 # secrets: never commit (the API key lives here)
 .env
+.dev.vars*
 .env.*
 !.env.example
 
@@ -16,3 +17,6 @@ server/.cache
 *.log
 .DS_Store
 Thumbs.db
+
+# Cloudflare local runtime files
+.wrangler
