@@ -13,7 +13,8 @@ const TOPICS = [
   { id: 'other', label: 'Something else', subject: 'Business inquiry', hint: 'Anything else business-related.' },
 ] as const;
 
-const GLYPHS = 'abcdefghijklmnopqrstuvwxyz0123456789@.';
+const GLYPHS = 'abcdefghijklmnopqrstuvwxyz0123456789';
+const SCRAMBLE_MS = 900;
 
 /** Letters settle one by one from random glyphs, the first time the address scrolls into view. */
 function useScramble(text: string, run: boolean) {
@@ -24,22 +25,26 @@ function useScramble(text: string, run: boolean) {
       setOut(text);
       return;
     }
-    let frame = 0;
     let raf = 0;
-    const total = text.length * 2 + 10;
-    const tick = () => {
-      frame++;
-      const settled = Math.floor((frame / total) * text.length);
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      // time-based, so it always lands in ~0.9s even when the browser throttles frames
+      const settled = Math.floor(Math.min(1, (t - t0) / SCRAMBLE_MS) * text.length);
+      if (settled >= text.length) return setOut(text);
       setOut(
         [...text]
           .map((ch, i) => (i < settled || ch === '@' || ch === '.' ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
           .join(''),
       );
-      if (settled < text.length) raf = requestAnimationFrame(tick);
-      else setOut(text);
+      raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    // safety net: never leave a half-scrambled address on screen
+    const done = window.setTimeout(() => setOut(text), SCRAMBLE_MS + 400);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(done);
+    };
   }, [run, text]);
   return out;
 }
