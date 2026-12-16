@@ -26,7 +26,7 @@ export const CHANNEL = {
 const BIZ = ['emiliopadron072', 'gmail.com'] as const;
 export const businessEmail = () => `${BIZ[0]}@${BIZ[1]}`;
 
-export type SocialId = 'youtube' | 'tiktok' | 'spotify' | 'merch';
+export type SocialId = 'youtube' | 'tiktok' | 'spotify' | 'discord' | 'merch';
 
 export interface Social {
   id: SocialId;
@@ -41,7 +41,8 @@ export interface Social {
 }
 
 /**
- * Only accounts listed in the "Links" section of Milo's own YouTube About panel.
+ * Accounts listed in the "Links" section of Milo's own YouTube About panel, plus the
+ * "Milo's World" community Discord (a permanent invite, not linked from YouTube).
  * No Instagram or Facebook account is linked from the channel, so none are shown.
  */
 export const SOCIALS: Social[] = [
@@ -74,6 +75,16 @@ export const SOCIALS: Social[] = [
     blurb: 'The MiloRanks show on Spotify, for when you want the rankings in your ears.',
     cta: 'Listen now',
     color: '1ED760',
+  },
+  {
+    id: 'discord',
+    platform: 'Discord',
+    label: 'Community',
+    handle: 'Milo’s World',
+    url: 'https://discord.gg/4JUJs9q365',
+    blurb: 'The Milo’s World server: a place to hang out and talk about Milo, his videos and everything else.',
+    cta: 'Join server',
+    color: '5865F2',
   },
   {
     id: 'merch',

@@ -1,4 +1,4 @@
-import { siSpotify, siTiktok, siYoutube } from 'simple-icons';
+import { siDiscord, siSpotify, siTiktok, siYoutube } from 'simple-icons';
 import type { SVGProps } from 'react';
 import type { SocialId } from '../data/channel';
 
@@ -17,6 +17,7 @@ const brand = (path: string) =>
 export const YouTubeIcon = brand(siYoutube.path);
 export const TikTokIcon = brand(siTiktok.path);
 export const SpotifyIcon = brand(siSpotify.path);
+export const DiscordIcon = brand(siDiscord.path);
 
 const line = (children: React.ReactNode) =>
   function LineIcon({ size = 20, ...p }: P) {
@@ -93,5 +94,6 @@ export const socialIcon: Record<SocialId, (p: P) => React.ReactElement> = {
   youtube: YouTubeIcon,
   tiktok: TikTokIcon,
   spotify: SpotifyIcon,
+  discord: DiscordIcon,
   merch: BagIcon,
 };

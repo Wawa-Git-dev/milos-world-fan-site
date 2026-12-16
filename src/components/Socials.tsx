@@ -1,11 +1,51 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SOCIALS, type Social } from '../data/channel';
 import { useUI } from '../context/UIContext';
 import { ArrowUpRight, LinkIcon, socialIcon } from './Icons';
 import { Reveal, SectionHeader } from './Reveal';
+import { cn, full } from '../lib/format';
 import { BusinessContact } from './BusinessContact';
 
-function SocialCard({ s, i }: { s: Social; i: number }) {
+interface DiscordCounts {
+  members: number | null;
+  online: number | null;
+}
+
+/** Live member / online counts from our own /api/discord (the browser never calls Discord). */
+function useDiscordCounts() {
+  const [counts, setCounts] = useState<DiscordCounts | null>(null);
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetch('/api/discord', { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: DiscordCounts | null) => j && (j.members !== null || j.online !== null) && setCounts(j))
+      .catch(() => undefined);
+    return () => ctrl.abort();
+  }, []);
+  return counts;
+}
+
+function DiscordLive() {
+  const c = useDiscordCounts();
+  if (!c) return null; // graceful: no badge rather than a broken one
+  return (
+    <p className="mt-3 inline-flex animate-[pop-in_.5s_ease] items-center gap-2 rounded-full border border-white/10 bg-night-950/50 px-3 py-1.5 text-xs font-bold text-moon/80">
+      {c.online !== null && (
+        <>
+          <span className="relative flex size-2">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#23A55A] opacity-70" />
+            <span className="relative inline-flex size-2 rounded-full bg-[#23A55A]" />
+          </span>
+          <span className="tabular-nums">{full(c.online)} online</span>
+        </>
+      )}
+      {c.online !== null && c.members !== null && <span className="text-moon/40">·</span>}
+      {c.members !== null && <span className="tabular-nums">{full(c.members)} members</span>}
+    </p>
+  );
+}
+
+function SocialCard({ s, i, className }: { s: Social; i: number; className?: string }) {
   const { toast } = useUI();
   const ref = useRef<HTMLDivElement>(null);
   const Icon = socialIcon[s.id];
@@ -35,7 +75,7 @@ function SocialCard({ s, i }: { s: Social; i: number }) {
   };
 
   return (
-    <Reveal delay={i * 90} className="h-full">
+    <Reveal delay={i * 90} className={cn('h-full', className)}>
       <div
         ref={ref}
         onPointerMove={onMove}
@@ -66,6 +106,7 @@ function SocialCard({ s, i }: { s: Social; i: number }) {
           <p className="mt-1 font-semibold" style={{ color: c }}>
             {s.handle}
           </p>
+          {s.id === 'discord' && <DiscordLive />}
           <p className="mt-4 text-[15px] leading-relaxed text-moon/60">{s.blurb}</p>
         </div>
 
@@ -104,11 +145,17 @@ export function Socials() {
               Find Milo <span className="text-gradient">everywhere.</span>
             </span>
           }
-          lede="Every link below comes straight from the Links section of Milo’s YouTube channel."
+          lede="YouTube, TikTok, Spotify and Merch come straight from the Links section of Milo’s YouTube channel, plus the Milo’s World community Discord."
         />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* three across, then two wider cards; on tablets the odd one out spans the row */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {SOCIALS.map((s, i) => (
-            <SocialCard key={s.id} s={s} i={i} />
+            <SocialCard
+              key={s.id}
+              s={s}
+              i={i}
+              className={cn(i < 3 ? 'lg:col-span-2' : 'lg:col-span-3', i === SOCIALS.length - 1 && SOCIALS.length % 2 === 1 && 'sm:max-lg:col-span-2')}
+            />
           ))}
         </div>
         <BusinessContact />

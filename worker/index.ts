@@ -8,6 +8,7 @@ import { onRequest as snapshot } from '../functions/api/snapshot';
 import { onRequest as videos } from '../functions/api/videos';
 import { onRequest as health } from '../functions/api/health';
 import { onRequest as avatar } from '../functions/api/avatar/[size]';
+import { onRequest as discord } from '../functions/api/discord';
 import { json } from '../edge/http';
 
 interface WorkerContext {
@@ -27,6 +28,7 @@ export default {
     if (path === '/api/snapshot') return snapshot(context());
     if (path === '/api/videos') return videos(context());
     if (path === '/api/health') return health(context());
+    if (path === '/api/discord') return discord(context());
     const m = /^\/api\/avatar\/([^/]+)$/.exec(path);
     if (m) return avatar(context({ size: m[1] }) as PagesContext<'size'>);
     return json({ error: 'Not found' }, 404);

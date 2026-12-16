@@ -82,7 +82,7 @@ export function Footer() {
           <p className="max-w-3xl">
             © {year} Milo’s World concept. Unofficial and fan-made: this site is not operated by, affiliated with or endorsed by
             Milo ({CHANNEL.handle}). The channel name, profile picture, banner artwork, thumbnails and videos belong to their
-            respective owners and are shown for demonstration only. YouTube is a trademark of Google LLC. TikTok and Spotify are
+            respective owners and are shown for demonstration only. YouTube is a trademark of Google LLC. TikTok, Spotify and Discord are
             trademarks of their respective owners.
           </p>
           <div className="shrink-0">
