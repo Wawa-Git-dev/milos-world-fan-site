@@ -97,7 +97,11 @@ YouTube gives each project **10,000 units a day**. Every call this server makes 
 - **Keyless mode** has no subscriber or channel-view figures at all. The RSS feeds don't include them, and the site doesn't guess.
 - **Hidden values:** if the creator hides likes on a video, or hides the subscriber count, the site shows that value as hidden.
 
-## Deploying to Cloudflare Pages (recommended)
+## Deploying to Cloudflare (Workers or Pages)
+
+**Workers (this project):** `wrangler.jsonc` + `worker/index.ts` serve `dist/` as static assets and run `/api/*` as code. Workers Builds deploys on every push to `main`. The `YOUTUBE_API_KEY` secret is read from `env` and never leaves the Worker.
+
+**Pages:** the same handlers also work as Pages Functions:
 
 The `functions/` folder is a Cloudflare Pages Functions backend that serves the same `/api/*` routes as the Node server. Shared code lives in `edge/`.
 

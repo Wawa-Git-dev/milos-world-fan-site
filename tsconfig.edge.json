@@ -12,5 +12,5 @@
     "verbatimModuleSyntax": true,
     "noUnusedLocals": true
   },
-  "include": ["edge", "functions", "shared"]
+  "include": ["edge", "functions", "worker", "shared"]
 }

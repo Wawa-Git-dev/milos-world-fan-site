@@ -9,7 +9,7 @@
         "dev:web": "vite",
         "dev:server": "node --env-file-if-exists=.env --watch server/index.ts",
         "build": "tsc -b && tsc -p tsconfig.server.json && tsc -p tsconfig.edge.json && vite build",
-    "dev:cf": "npx -y wrangler@4 pages dev dist",
+    "dev:cf": "npx -y wrangler@4 dev",
         "start": "node --env-file-if-exists=.env server/index.ts",
         "preview": "vite preview",
         "typecheck": "tsc -b --noEmit && tsc -p tsconfig.server.json"
