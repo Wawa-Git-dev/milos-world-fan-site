@@ -1,6 +1,6 @@
-import { CHANNEL, SOCIALS } from '../data/channel';
+import { CHANNEL, SOCIALS, businessEmail } from '../data/channel';
 import { Avatar, StatusPill, useDatasetStatus } from './Live';
-import { ArrowUpRight, socialIcon } from './Icons';
+import { ArrowUpRight, MailIcon, socialIcon } from './Icons';
 
 const EXPLORE = [
   { href: '#home', label: 'Home' },
@@ -63,6 +63,17 @@ export function Footer() {
                   </li>
                 );
               })}
+              <li>
+                <a href={`mailto:${businessEmail()}?subject=${encodeURIComponent('Business inquiry for Milo')}`} className="group inline-flex items-center gap-3 font-semibold text-moon/75 transition-colors hover:text-moon">
+                  <span className="grid size-8 place-items-center rounded-full bg-white/[.06]">
+                    <MailIcon size={15} className="transition-colors group-hover:text-star" />
+                  </span>
+                  Business email
+                </a>
+                <a href="#business" className="ml-11 mt-1 block text-xs text-moon/50 transition-colors hover:text-star">
+                  Inquiry options and copy
+                </a>
+              </li>
             </ul>
           </nav>
         </div>

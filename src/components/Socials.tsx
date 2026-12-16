@@ -3,6 +3,7 @@ import { SOCIALS, type Social } from '../data/channel';
 import { useUI } from '../context/UIContext';
 import { ArrowUpRight, LinkIcon, socialIcon } from './Icons';
 import { Reveal, SectionHeader } from './Reveal';
+import { BusinessContact } from './BusinessContact';
 
 function SocialCard({ s, i }: { s: Social; i: number }) {
   const { toast } = useUI();
@@ -110,6 +111,7 @@ export function Socials() {
             <SocialCard key={s.id} s={s} i={i} />
           ))}
         </div>
+        <BusinessContact />
         <Reveal delay={200}>
           <p className="mt-8 text-sm text-moon/55">
             Milo’s channel doesn’t link an Instagram or Facebook account, so neither is listed here.

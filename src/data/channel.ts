@@ -19,6 +19,13 @@ export const CHANNEL = {
   tagline: 'Be kind to one another : )',
 } as const;
 
+/**
+ * Listed as "Business Email" in the Links section of Milo's YouTube About panel.
+ * Kept in two parts and joined at runtime so the plain address isn't sitting in the page for scrapers.
+ */
+const BIZ = ['emiliopadron072', 'gmail.com'] as const;
+export const businessEmail = () => `${BIZ[0]}@${BIZ[1]}`;
+
 export type SocialId = 'youtube' | 'tiktok' | 'spotify' | 'merch';
 
 export interface Social {
