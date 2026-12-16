@@ -50,7 +50,7 @@ export function Community() {
     <section id="community" aria-labelledby="community-title" className="relative py-24 sm:py-32">
       <div className="container-x">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[40px] border border-white/10">
+          <div className="relative overflow-hidden rounded-shell border border-white/10">
             {/* banner sky as the backdrop */}
             <img
               src="/assets/milo-banner-1280.jpg"
@@ -103,7 +103,7 @@ export function Community() {
               <div className="mx-auto mt-10 inline-block -rotate-2 rounded-3xl border-2 border-black bg-[#3b2a20] px-7 py-4 shadow-[6px_7px_0_#000]">
                 <p className="font-hand text-[clamp(1.6rem,3.4vw,2.6rem)] leading-tight text-star">{CHANNEL.tagline}</p>
               </div>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-moon/40">Milo’s message to the community</p>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-moon/55">Milo’s message to the community</p>
 
               <div className="pointer-events-auto mt-10 flex flex-wrap justify-center gap-3">
                 <a href={CHANNEL.communityUrl} target="_blank" rel="noopener noreferrer" className="btn-moon">
@@ -114,7 +114,7 @@ export function Community() {
                 </a>
               </div>
 
-              <p className="mt-10 inline-flex items-center gap-2 text-sm text-moon/50">
+              <p className="mt-10 inline-flex items-center gap-2 text-sm text-moon/65">
                 <StarIcon size={14} className="text-star" />
                 {stars.length === 0 ? 'Tap anywhere in the sky to light a star' : `${seq.current} star${seq.current === 1 ? '' : 's'} lit · stays on this page only`}
               </p>

@@ -9,12 +9,15 @@
         "dev:web": "vite",
         "dev:server": "node --env-file-if-exists=.env --watch server/index.ts",
         "build": "tsc -b && tsc -p tsconfig.server.json && tsc -p tsconfig.edge.json && vite build",
-    "dev:cf": "npx -y wrangler@4 dev",
+        "dev:cf": "npx -y wrangler@4 dev",
         "start": "node --env-file-if-exists=.env server/index.ts",
         "preview": "vite preview",
         "typecheck": "tsc -b --noEmit && tsc -p tsconfig.server.json"
     },
     "dependencies": {
+        "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+        "@fontsource-variable/manrope": "^5.3.2",
+        "@fontsource/gochi-hand": "^5.3.1",
         "react": "^19.1.0",
         "react-dom": "^19.1.0",
         "simple-icons": "^15.0.0"

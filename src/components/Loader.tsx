@@ -13,15 +13,16 @@ export function Loader() {
     const ready = Promise.all([
       document.fonts?.ready ?? Promise.resolve(),
       banner.decode().catch(() => undefined),
-      new Promise((r) => setTimeout(r, 500)),
+      new Promise((r) => setTimeout(r, 300)),
     ]);
-    const cap = new Promise((r) => setTimeout(r, 1400));
+    // never hold the page back for long, even on a slow connection
+    const cap = new Promise((r) => setTimeout(r, 900));
     Promise.race([ready, cap]).then(() => setDone(true));
   }, []);
 
   useEffect(() => {
     if (!done) return;
-    const t = setTimeout(() => setGone(true), 600);
+    const t = setTimeout(() => setGone(true), 500);
     return () => clearTimeout(t);
   }, [done]);
 
@@ -31,7 +32,7 @@ export function Loader() {
       aria-hidden={done}
       role="status"
       aria-label="Loading Milo's World"
-      className={cn('fixed inset-0 z-[100] grid place-items-center bg-night-950 transition-opacity duration-700', done && 'pointer-events-none opacity-0')}
+      className={cn('fixed inset-0 z-[100] grid place-items-center bg-night-950 transition-opacity duration-500', done && 'pointer-events-none opacity-0')}
     >
       <div className="flex flex-col items-center">
         <span className="relative block size-24">

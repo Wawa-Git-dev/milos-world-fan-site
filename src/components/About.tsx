@@ -30,7 +30,7 @@ export function About() {
   const reset = () => card.current && (card.current.style.transform = '');
 
   return (
-    <section id="about" aria-labelledby="about-title" className="relative overflow-hidden py-24 sm:py-36">
+    <section id="about" aria-labelledby="about-title" className="relative overflow-hidden py-24 sm:py-32">
       <div className="container-x grid items-center gap-16 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
         {/* portrait */}
         <Reveal className="relative mx-auto w-full max-w-[520px]">
@@ -83,7 +83,7 @@ export function About() {
                     <h3 className="font-display text-lg font-extrabold">{p.title}</h3>
                   </div>
                   <p className="mt-2.5 text-sm leading-relaxed text-moon/60">{p.body}</p>
-                  <p className="mt-3 truncate text-xs font-semibold text-moon/35 transition-colors group-hover:text-moon/60">e.g. “{p.example}”</p>
+                  <p className="mt-3 truncate text-xs font-semibold text-moon/50 transition-colors group-hover:text-moon/60">e.g. “{p.example}”</p>
                 </div>
               </Reveal>
             ))}

@@ -28,7 +28,7 @@ function Card({ children, delay, span, accent }: { children: ReactNode; delay: n
   return (
     <Reveal delay={delay} className={span}>
       <div
-        className="spotlight glass group relative flex h-full flex-col overflow-hidden rounded-[28px] p-7 transition-transform duration-500 hover:-translate-y-1 sm:p-8"
+        className="spotlight glass group relative flex h-full flex-col overflow-hidden rounded-panel p-7 transition-transform duration-500 hover:-translate-y-1 sm:p-8"
         onPointerMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
           e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -46,7 +46,7 @@ function StatCard({ label, value, format, suffix, note, footer, start, delay, ac
   return (
     <Card delay={delay} span={span} accent={accent}>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-moon/50">{label}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-moon/65">{label}</p>
         {live && value !== null && <LiveBadge />}
       </div>
       <p
@@ -63,8 +63,8 @@ function StatCard({ label, value, format, suffix, note, footer, start, delay, ac
         {suffix && value !== null && <span className="ml-1 text-[0.45em] font-bold tracking-normal text-moon/60">{suffix}</span>}
       </p>
       <div className="mt-5 h-px w-full bg-gradient-to-r from-white/15 to-transparent" />
-      <p className="mt-4 text-sm leading-relaxed text-moon/55">{note}</p>
-      <p className="mt-auto pt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-moon/35">{footer}</p>
+      <p className="mt-4 text-sm leading-relaxed text-moon/70">{note}</p>
+      <p className="mt-auto pt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-moon/50">{footer}</p>
     </Card>
   );
 }
@@ -105,7 +105,7 @@ export function Stats() {
           </div>
           <Reveal delay={160} className="flex flex-col items-start gap-2 md:items-end">
             <StatusPill tone={headline.tone} label={headline.label} />
-            <p className="max-w-xs text-xs text-moon/40 md:text-right">
+            <p className="max-w-xs text-xs text-moon/55 md:text-right">
               From YouTube, refreshed by our server every few minutes. YouTube rounds subscriber counts and may update them with a delay.
             </p>
           </Reveal>
@@ -160,18 +160,18 @@ export function Stats() {
 
           {/* latest upload */}
           <Card delay={270} span="lg:col-span-2" accent="var(--color-moon)">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-moon/50">Latest upload</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-moon/65">Latest upload</p>
             {latest ? (
               <button type="button" onClick={() => play(latest)} className="group/l mt-5 flex items-center gap-4 text-left" aria-label={`Play ${latest.title}`}>
                 <span className={cn('relative block shrink-0 overflow-hidden rounded-xl ring-1 ring-white/10', latest.kind === 'short' ? 'aspect-[9/16] w-14' : 'aspect-video w-28')}>
-                  <Thumb video={latest} className="size-full transition-transform duration-700 group-hover/l:scale-110" />
+                  <Thumb video={latest} sizes="120px" className="size-full transition-transform duration-700 group-hover/l:scale-110" />
                   <span aria-hidden className="absolute inset-0 grid place-items-center bg-night-950/30 opacity-0 transition-opacity group-hover/l:opacity-100">
                     <PlayIcon size={16} />
                   </span>
                 </span>
                 <span className="min-w-0">
                   <span className="line-clamp-2 font-display text-lg font-bold leading-snug transition-colors group-hover/l:text-star">{latest.title}</span>
-                  <span className="mt-1 block text-sm text-moon/55">
+                  <span className="mt-1 block text-sm text-moon/70">
                     {latest.kind === 'short' ? 'Short' : 'Video'} · {longDate(latest.publishedAt)}
                   </span>
                 </span>
@@ -180,7 +180,7 @@ export function Stats() {
               <span className="mt-5 block h-16 animate-pulse rounded-xl bg-white/[.06]" />
             )}
             <div className="mt-5 h-px w-full bg-gradient-to-r from-white/15 to-transparent" />
-            <p className="mt-4 text-sm leading-relaxed text-moon/55">
+            <p className="mt-4 text-sm leading-relaxed text-moon/70">
               {snapshot?.uploadsLast7Days != null ? (
                 <>
                   <span className="font-bold text-moon">{snapshot.uploadsLast7Days}</span> uploads in the last 7 days.
@@ -189,7 +189,7 @@ export function Stats() {
                 'Detected automatically the moment YouTube publishes it.'
               )}
             </p>
-            <p className="mt-auto pt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-moon/35">{updated(snapshot?.status.uploads.updatedAt)}</p>
+            <p className="mt-auto pt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-moon/50">{updated(snapshot?.status.uploads.updatedAt)}</p>
           </Card>
 
           <StatCard

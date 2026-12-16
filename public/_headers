@@ -1,0 +1,19 @@
+# Cloudflare static-asset headers (Workers static assets and Pages both read this file).
+# /api/* responses come from the Worker and set their own headers.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# content-hashed JS, CSS and fonts: a new build gets new file names
+/_app/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# channel artwork (un-hashed): cache for a day, then revalidate
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Video } from '../data/channel';
 import { useUI } from '../context/UIContext';
 import { ago, useNow } from '../context/LiveDataContext';
-import { compact, cn, duration } from '../lib/format';
+import { compact, cn, duration, longDate } from '../lib/format';
 import { prefersReducedMotion } from '../hooks/useInView';
 import { PlayIcon } from './Icons';
 import { Thumb } from './Thumb';
@@ -10,11 +10,11 @@ import { Thumb } from './Thumb';
 const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /** Views · likes · age, showing only what YouTube actually reported. */
-function meta(video: Video, now: number, withAge = true) {
+function meta(video: Video, now: number) {
   return [
     video.views !== null ? `${compact(video.views)} views` : null,
     video.likes !== null ? `${compact(video.likes)} likes` : null,
-    withAge ? ago(video.publishedAt, now) : null,
+    ago(video.publishedAt, now),
   ]
     .filter(Boolean)
     .join(' · ');
@@ -57,8 +57,8 @@ export function VideoCard({ video, rank, size = 'md' }: { video: Video; rank?: n
   return (
     <article className="group" onPointerEnter={enter} onPointerLeave={leave}>
       <button type="button" onClick={() => play(video)} className="block w-full text-left" aria-label={label}>
-        <span className="relative block aspect-video overflow-hidden rounded-[22px] ring-1 ring-white/10 transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_30px_60px_-25px_rgb(127_227_236/.45)] group-hover:ring-star/50">
-          <Thumb video={video} className="size-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]" />
+        <span className="relative block aspect-video overflow-hidden rounded-card ring-1 ring-white/10 transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_30px_60px_-25px_rgb(127_227_236/.45)] group-hover:ring-star/50">
+          <Thumb video={video} sizes={size === 'lg' ? '(min-width: 1024px) 640px, 100vw' : '(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw'} className="size-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]" />
           {preview && <HoverPreview id={video.id} start={Math.min(60, Math.floor((video.durationSec ?? 60) * 0.2))} />}
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night-950/80 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-40" />
 
@@ -96,7 +96,7 @@ export function VideoCard({ video, rank, size = 'md' }: { video: Video; rank?: n
           <span className={cn('line-clamp-2 font-display font-bold leading-snug tracking-tight transition-colors group-hover:text-star', size === 'lg' ? 'text-2xl' : 'text-[17px]')}>
             {video.title}
           </span>
-          <span className="mt-1.5 block text-sm text-moon/50">{meta(video, now)}</span>
+          <span className="mt-1.5 block text-sm text-moon/60" title={`Uploaded ${longDate(video.publishedAt)}`}>{meta(video, now)}</span>
         </span>
       </button>
     </article>
@@ -109,7 +109,7 @@ export function ShortCard({ video, rank }: { video: Video; rank?: number }) {
   return (
     <article className="group">
       <button type="button" onClick={() => play(video)} className="block w-full text-left" aria-label={[`Play Short “${video.title}”`, meta(video, now)].filter(Boolean).join(', ')}>
-        <span className="relative block aspect-[9/16] overflow-hidden rounded-[22px] ring-1 ring-white/10 transition-all duration-500 group-hover:-translate-y-1.5 group-hover:rotate-[-1.2deg] group-hover:shadow-[0_30px_60px_-25px_rgb(139_111_214/.6)] group-hover:ring-lilac/60">
+        <span className="relative block aspect-[9/16] overflow-hidden rounded-card ring-1 ring-white/10 transition-all duration-500 group-hover:-translate-y-1.5 group-hover:rotate-[-1.2deg] group-hover:shadow-[0_30px_60px_-25px_rgb(139_111_214/.6)] group-hover:ring-lilac/60">
           <Thumb video={video} className="size-full transition-transform duration-[900ms] group-hover:scale-[1.07]" />
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/10 to-transparent" />
           {rank !== undefined ? (
@@ -124,7 +124,7 @@ export function ShortCard({ video, rank }: { video: Video; rank?: number }) {
           </span>
           <span className="absolute inset-x-0 bottom-0 p-4">
             <span className="line-clamp-3 font-display text-[15px] font-bold uppercase leading-tight tracking-tight">{video.title}</span>
-            <span className="mt-1.5 block text-xs font-semibold text-moon/60">{meta(video, now, false) || ago(video.publishedAt, now)}</span>
+            <span className="mt-1.5 block text-xs font-semibold text-moon/70" title={`Uploaded ${longDate(video.publishedAt)}`}>{[video.views !== null ? `${compact(video.views)} views` : null, ago(video.publishedAt, now)].filter(Boolean).join(' · ')}</span>
           </span>
         </span>
       </button>

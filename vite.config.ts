@@ -9,5 +9,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: { port: 5173, proxy: { '/api': API } },
   preview: { proxy: { '/api': API } },
-  build: { target: 'es2022', cssCodeSplit: true },
+  // hashed build output goes to /_app/ so it can be cached forever (see public/_headers),
+  // apart from the un-hashed images in /assets/
+  build: { target: 'es2022', cssCodeSplit: true, assetsDir: '_app' },
 });

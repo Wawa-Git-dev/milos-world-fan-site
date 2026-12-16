@@ -104,7 +104,7 @@ export function Hero() {
                   )}
                 </p>
                 {subs !== null && (
-                  <p className="mt-1 text-[11px] font-semibold text-moon/45" title="YouTube publishes subscriber counts rounded to 3 significant figures, and they can lag by a while.">
+                  <p className="mt-1 text-[11px] font-semibold text-moon/60" title="YouTube publishes subscriber counts rounded to 3 significant figures, and they can lag by a while.">
                     {subStatus.tone === 'live' ? subStatus.label.replace(/^Live data · updated/, 'Updated') : subStatus.label} · rounded by YouTube
                   </p>
                 )}
@@ -140,7 +140,7 @@ export function Hero() {
                 Watch latest video
               </button>
               {latest && (
-                <p className="w-full pt-1 text-sm text-moon/50 sm:w-auto sm:pl-2 sm:pt-0 xl:hidden">
+                <p className="w-full pt-1 text-sm text-moon/65 sm:w-auto sm:pl-2 sm:pt-0 xl:hidden">
                   Latest: <span className="font-semibold text-moon/80">{latest.title}</span>
                 </p>
               )}
@@ -153,11 +153,11 @@ export function Hero() {
             key={latest.id}
             type="button"
             onClick={() => play(latest)}
-            className="group glass hidden w-[320px] rounded-[24px] bg-night-900/50 p-3 text-left opacity-0 transition-transform duration-500 animate-[rise_.9s_.9s_cubic-bezier(.2,.7,.2,1)_forwards] hover:-translate-y-1 xl:block"
+            className="group glass hidden w-[320px] rounded-card bg-night-900/50 p-3 text-left opacity-0 transition-transform duration-500 animate-[rise_.9s_.9s_cubic-bezier(.2,.7,.2,1)_forwards] hover:-translate-y-1 xl:block"
             aria-label={`Play the latest upload: ${latest.title}`}
           >
-            <span className="relative block aspect-video overflow-hidden rounded-[16px]">
-              <Thumb video={latest} eager className="size-full transition-transform duration-700 group-hover:scale-105" />
+            <span className="relative block aspect-video overflow-hidden rounded-2xl">
+              <Thumb video={latest} eager sizes="320px" className="size-full transition-transform duration-700 group-hover:scale-105" />
               <span aria-hidden className="absolute inset-0 grid place-items-center bg-night-950/20">
                 <span className="grid size-12 place-items-center rounded-full bg-white/95 text-night-950 transition-transform duration-500 group-hover:scale-110">
                   <PlayIcon size={18} className="translate-x-px" />
@@ -169,7 +169,7 @@ export function Hero() {
             </span>
             <span className="block px-2 pb-1 pt-3">
               <span className="block truncate font-display font-bold">{latest.title}</span>
-              <span className="mt-0.5 block text-xs text-moon/50">
+              <span className="mt-0.5 block text-xs text-moon/65">
                 {longDate(latest.publishedAt)}
                 {latest.durationSec !== null && ` · ${duration(latest.durationSec)}`}
                 {latest.views !== null && ` · ${compact(latest.views)} views`}
@@ -177,7 +177,7 @@ export function Hero() {
             </span>
           </button>
           ) : (
-            <div aria-hidden className="glass hidden h-[262px] w-[320px] animate-pulse rounded-[24px] bg-night-900/50 xl:block" />
+            <div aria-hidden className="glass hidden h-[262px] w-[320px] animate-pulse rounded-card bg-night-900/50 xl:block" />
           )}
         </div>
       </div>

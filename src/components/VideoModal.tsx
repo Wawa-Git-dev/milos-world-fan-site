@@ -75,7 +75,7 @@ export function VideoModal() {
         )}
       >
         <div className="mb-3 flex items-center justify-between gap-3">
-          <p className="truncate text-xs font-bold uppercase tracking-[0.2em] text-moon/50">
+          <p className="truncate text-xs font-bold uppercase tracking-[0.2em] text-moon/65">
             {isShort ? 'Short' : 'Video'}
             {playing.durationSec !== null && ` · ${duration(playing.durationSec)}`} · {longDate(playing.publishedAt)}
           </p>
@@ -90,7 +90,7 @@ export function VideoModal() {
           </button>
         </div>
 
-        <div className={cn('relative w-full overflow-hidden rounded-[22px] bg-black ring-1 ring-white/10 shadow-[0_50px_120px_-30px_rgb(0_0_0)]', isShort ? 'aspect-[9/16]' : 'aspect-video')}>
+        <div className={cn('relative w-full overflow-hidden rounded-card bg-black ring-1 ring-white/10 shadow-[0_50px_120px_-30px_rgb(0_0_0)]', isShort ? 'aspect-[9/16]' : 'aspect-video')}>
           {!frameLoaded && (
             <div className="absolute inset-0 grid place-items-center">
               <span className="size-10 animate-spin rounded-full border-2 border-white/15 border-t-star" />
@@ -111,7 +111,7 @@ export function VideoModal() {
         <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <h2 id="player-title" className="font-display text-xl font-bold leading-snug sm:text-2xl">{playing.title}</h2>
-            <p className="mt-1 text-sm text-moon/50">
+            <p className="mt-1 text-sm text-moon/65">
               {[
                 playing.views !== null ? `${full(playing.views)} views` : null,
                 playing.likes !== null ? `${full(playing.likes)} likes` : null,
@@ -119,7 +119,7 @@ export function VideoModal() {
               ]
                 .filter(Boolean)
                 .join(' · ')}
-              {playing.statsAt && <span className="text-moon/35"> · stats updated {ago(playing.statsAt, now)}</span>}
+              {playing.statsAt && <span className="text-moon/50"> · stats updated {ago(playing.statsAt, now)}</span>}
             </p>
           </div>
           <div className="flex shrink-0 gap-2">

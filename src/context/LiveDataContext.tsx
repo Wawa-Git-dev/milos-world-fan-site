@@ -141,7 +141,12 @@ export function ago(iso: string | null | undefined, now: number) {
   const m = Math.round(s / 60);
   if (m < 60) return `${m} min${m === 1 ? '' : 's'} ago`;
   const h = Math.round(m / 60);
-  if (h < 48) return `${h} hour${h === 1 ? '' : 's'} ago`;
-  const d = Math.round(h / 24);
-  return `${d} days ago`;
+  if (h < 24) return `${h} hour${h === 1 ? '' : 's'} ago`;
+  // floored like YouTube's own labels: 13 days is "1 week ago", not "2 weeks ago"
+  const d = Math.floor(s / 86_400);
+  const unit = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'} ago`;
+  if (d < 7) return unit(Math.max(1, d), 'day');
+  if (d < 30) return unit(Math.floor(d / 7), 'week');
+  if (d < 365) return unit(Math.max(1, Math.floor(d / 30.44)), 'month');
+  return unit(Math.floor(d / 365.25), 'year');
 }

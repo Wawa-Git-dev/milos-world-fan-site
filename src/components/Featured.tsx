@@ -26,10 +26,10 @@ export function Featured() {
     <section id="featured" aria-labelledby="featured-title" className="relative py-10 sm:py-16">
       <div className="container-x">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[36px] border border-white/10 bg-night-900">
+          <div className="relative overflow-hidden rounded-shell border border-white/10 bg-night-900">
             {main && (
               <div aria-hidden className="absolute inset-0 opacity-50 blur-3xl saturate-150">
-                <Thumb video={main} className="size-full scale-125" />
+                <Thumb video={main} sizes="320px" className="size-full scale-125" />
               </div>
             )}
             <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-night-950 via-night-950/85 to-night-950/40" />
@@ -37,7 +37,7 @@ export function Featured() {
 
             {!main ? (
               <div className="relative grid gap-10 p-6 sm:p-10 lg:grid-cols-[1.35fr_1fr] lg:p-14">
-                <div className="aspect-video animate-pulse rounded-[26px] bg-white/[.06] lg:order-2" />
+                <div className="aspect-video animate-pulse rounded-card bg-white/[.06] lg:order-2" />
                 <div className="space-y-4 lg:order-1">
                   <div className="h-7 w-40 animate-pulse rounded-full bg-white/[.06]" />
                   <div className="h-24 animate-pulse rounded-2xl bg-white/[.06]" />
@@ -57,12 +57,12 @@ export function Featured() {
                   type="button"
                   onClick={() => play(main)}
                   className={cn(
-                    'group relative block overflow-hidden rounded-[26px] ring-1 ring-white/15 shadow-[0_40px_100px_-40px_rgb(0_0_0/.9)] lg:order-2',
+                    'group relative block overflow-hidden rounded-card ring-1 ring-white/15 shadow-[0_40px_100px_-40px_rgb(0_0_0/.9)] lg:order-2',
                     isShort ? 'mx-auto aspect-[9/16] w-full max-w-[320px]' : 'aspect-video',
                   )}
                   aria-label={`Play the newest upload: ${main.title}`}
                 >
-                  <Thumb video={main} eager className="size-full transition-transform duration-[1200ms] ease-out group-hover:scale-105" />
+                  <Thumb video={main} eager sizes="(min-width: 1024px) 640px, 100vw" className="size-full transition-transform duration-[1200ms] ease-out group-hover:scale-105" />
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-night-950/70 via-transparent" />
                   <span aria-hidden className="absolute left-1/2 top-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center">
                     <span className="absolute inset-0 animate-ping rounded-full bg-white/25 [animation-duration:2.4s]" />
@@ -85,7 +85,7 @@ export function Featured() {
                   </h2>
                   <p className="mt-5 text-[15px] font-semibold text-moon/60">
                     Published {longDate(main.publishedAt)}
-                    {meta(main) && <span className="text-moon/45"> · {meta(main)}</span>}
+                    {meta(main) && <span className="text-moon/60"> · {meta(main)}</span>}
                   </p>
 
                   <div className="mt-8 flex flex-wrap gap-3">
@@ -105,7 +105,7 @@ export function Featured() {
                       aria-label={`Play the latest ${other.kind === 'short' ? 'Short' : 'video'}: ${other.title}`}
                     >
                       <span className={cn('relative block shrink-0 overflow-hidden rounded-xl', other.kind === 'short' ? 'aspect-[9/16] w-16' : 'aspect-video w-36')}>
-                        <Thumb video={other} className="size-full transition-transform duration-700 group-hover:scale-110" />
+                        <Thumb video={other} sizes="160px" className="size-full transition-transform duration-700 group-hover:scale-110" />
                         <span aria-hidden className="absolute inset-0 grid place-items-center bg-night-950/30 opacity-0 transition-opacity group-hover:opacity-100">
                           <PlayIcon size={22} />
                         </span>
@@ -115,7 +115,7 @@ export function Featured() {
                           Latest {other.kind === 'short' ? 'Short' : 'video'}
                         </span>
                         <span className="mt-1 line-clamp-2 block font-display font-bold leading-snug">{other.title}</span>
-                        <span className="mt-1 block text-xs text-moon/50">
+                        <span className="mt-1 block text-xs text-moon/65">
                           {[meta(other), ago(other.publishedAt, now)].filter(Boolean).join(' · ')}
                         </span>
                       </span>

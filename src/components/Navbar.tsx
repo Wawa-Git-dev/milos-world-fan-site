@@ -106,7 +106,7 @@ export function Navbar() {
               <span className="font-display text-[17px] font-extrabold tracking-tight">
                 MILO’S <span className="text-star">WORLD</span>
               </span>
-              <span className="hidden rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-moon/55 sm:inline">
+              <span className="hidden rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-moon/70 sm:inline">
                 Fan concept
               </span>
             </a>
@@ -190,7 +190,7 @@ export function Navbar() {
                     active === n.id ? 'text-star' : 'text-moon',
                   )}
                 >
-                  <span className="font-sans text-xs font-bold text-moon/40">0{i + 1}</span>
+                  <span className="font-sans text-xs font-bold text-moon/55">0{i + 1}</span>
                   {n.label}
                 </a>
               </li>
@@ -202,7 +202,7 @@ export function Navbar() {
             <a href={CHANNEL.subscribeUrl} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="btn-yt w-full">
               <YouTubeIcon size={20} /> Subscribe on YouTube
             </a>
-            <p className="text-center text-xs text-moon/45">Unofficial fan concept · not affiliated with Milo</p>
+            <p className="text-center text-xs text-moon/60">Unofficial fan concept · not affiliated with Milo</p>
           </div>
         </div>
       </div>

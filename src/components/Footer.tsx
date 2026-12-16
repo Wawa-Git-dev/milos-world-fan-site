@@ -26,14 +26,14 @@ export function Footer() {
                 MILO’S <span className="text-star">WORLD</span>
               </span>
             </a>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-moon/55">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-moon/70">
               An unofficial, fan-made concept showing what a creator website for {CHANNEL.handle} could look like.
             </p>
             <p className="mt-4 font-hand text-xl text-star/80">{CHANNEL.tagline}</p>
           </div>
 
           <nav aria-label="Explore">
-            <h2 className="text-xs font-extrabold uppercase tracking-[0.22em] text-moon/40">Explore</h2>
+            <h2 className="text-xs font-extrabold uppercase tracking-[0.22em] text-moon/55">Explore</h2>
             <ul className="mt-5 space-y-3">
               {EXPLORE.map((l) => (
                 <li key={l.href}>
@@ -47,7 +47,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Connect">
-            <h2 className="text-xs font-extrabold uppercase tracking-[0.22em] text-moon/40">Connect</h2>
+            <h2 className="text-xs font-extrabold uppercase tracking-[0.22em] text-moon/55">Connect</h2>
             <ul className="mt-5 space-y-3">
               {SOCIALS.map((s) => {
                 const Icon = socialIcon[s.id];
@@ -67,7 +67,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/[.07] pt-8 text-xs leading-relaxed text-moon/40 md:flex-row md:items-start md:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/[.07] pt-8 text-xs leading-relaxed text-moon/55 md:flex-row md:items-start md:justify-between">
           <p className="max-w-3xl">
             © {year} Milo’s World concept. Unofficial and fan-made: this site is not operated by, affiliated with or endorsed by
             Milo ({CHANNEL.handle}). The channel name, profile picture, banner artwork, thumbnails and videos belong to their

@@ -93,7 +93,7 @@ export function VideoGallery() {
 
         {/* controls */}
         <div className="sticky top-[76px] z-20 -mx-5 mb-10 px-5 sm:mx-0 sm:px-0">
-          <div className="glass flex flex-col gap-3 rounded-[26px] bg-night-900/75 p-2 md:flex-row md:items-center md:justify-between">
+          <div className="glass flex flex-col gap-3 rounded-card bg-night-900/75 p-2 md:flex-row md:items-center md:justify-between">
             <div ref={tabsRef} role="tablist" aria-label="Video categories" onKeyDown={onTabKey} className="no-scrollbar relative flex overflow-x-auto">
               <span
                 aria-hidden
@@ -128,13 +128,13 @@ export function VideoGallery() {
 
             <label className="relative flex items-center md:w-72">
               <span className="sr-only">Search videos</span>
-              <SearchIcon size={18} className="pointer-events-none absolute left-4 text-moon/45" />
+              <SearchIcon size={18} className="pointer-events-none absolute left-4 text-moon/60" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search titles…"
-                className="w-full rounded-full border border-white/10 bg-night-950/60 py-2.5 pl-11 pr-10 text-sm font-semibold text-moon placeholder:text-moon/35 focus:border-star/60 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+                className="w-full rounded-full border border-white/10 bg-night-950/60 py-2.5 pl-11 pr-10 text-sm font-semibold text-moon placeholder:text-moon/50 focus:border-star/60 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
               />
               {lib.loading && !firstLoad ? (
                 <Spinner className="absolute right-3" />
@@ -159,16 +159,16 @@ export function VideoGallery() {
           {firstLoad && <Skeleton filter={filter} />}
 
           {!lib.loading && lib.items.length === 0 && (
-            <div className="glass rounded-[28px] px-6 py-16 text-center">
+            <div className="glass rounded-panel px-6 py-16 text-center">
               {lib.error ? (
                 <>
                   <p className="font-display text-2xl font-bold">The video library is unavailable right now.</p>
-                  <p className="mt-2 text-moon/55">{lib.error}. It will retry automatically. Meanwhile, everything is on YouTube.</p>
+                  <p className="mt-2 text-moon/70">{lib.error}. It will retry automatically. Meanwhile, everything is on YouTube.</p>
                 </>
               ) : q ? (
                 <>
                   <p className="font-display text-2xl font-bold">Nothing matches “{q}”.</p>
-                  <p className="mt-2 text-moon/55">{lib.complete ? 'Try another word.' : 'Only recent uploads are searchable here. The full library lives on YouTube.'}</p>
+                  <p className="mt-2 text-moon/70">{lib.complete ? 'Try another word.' : 'Only recent uploads are searchable here. The full library lives on YouTube.'}</p>
                 </>
               ) : (
                 <p className="font-display text-2xl font-bold">No uploads found yet.</p>
@@ -230,7 +230,7 @@ export function VideoGallery() {
                   {lib.complete ? 'That’s everything. Watch on YouTube' : 'More on YouTube'} <ArrowUpRight size={16} />
                 </a>
               )}
-              <p className="text-xs text-moon/40">
+              <p className="text-xs text-moon/55">
                 Showing {lib.items.length} of {lib.total}
                 {!lib.complete && ' recent uploads'}
                 {!lib.complete && !st?.apiKeyConfigured && ' · the full back catalogue appears once the YouTube API key is set'}
@@ -248,7 +248,7 @@ function Skeleton({ filter }: { filter: VideoFilter }) {
     return (
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6" aria-hidden>
         {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="aspect-[9/16] animate-pulse rounded-[22px] bg-white/[.06]" />
+          <div key={i} className="aspect-[9/16] animate-pulse rounded-card bg-white/[.06]" />
         ))}
       </div>
     );
@@ -256,7 +256,7 @@ function Skeleton({ filter }: { filter: VideoFilter }) {
     <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-hidden>
       {Array.from({ length: 8 }, (_, i) => (
         <div key={i}>
-          <div className="aspect-video animate-pulse rounded-[22px] bg-white/[.06]" />
+          <div className="aspect-video animate-pulse rounded-card bg-white/[.06]" />
           <div className="mt-4 h-4 w-4/5 animate-pulse rounded-full bg-white/[.06]" />
           <div className="mt-2 h-3 w-1/2 animate-pulse rounded-full bg-white/[.04]" />
         </div>
@@ -269,7 +269,7 @@ function GroupLabel({ label, count, link }: { label: string; count: number; link
   return (
     <div className="mb-6 flex items-center gap-4">
       <h3 className="font-display text-xl font-extrabold uppercase tracking-tight">{label}</h3>
-      <span className="text-sm font-bold text-moon/40">{count}</span>
+      <span className="text-sm font-bold text-moon/55">{count}</span>
       <span className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
       {link && (
         <a href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-bold text-star hover:underline">

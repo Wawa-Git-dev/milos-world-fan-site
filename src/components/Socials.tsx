@@ -39,7 +39,7 @@ function SocialCard({ s, i }: { s: Social; i: number }) {
         ref={ref}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="group relative flex h-full flex-col overflow-hidden rounded-[30px] border border-white/[.08] bg-night-900/70 p-7 backdrop-blur-xl transition-[transform,border-color] duration-300 ease-out hover:border-white/20"
+        className="group relative flex h-full flex-col overflow-hidden rounded-panel border border-white/[.08] bg-night-900/70 p-7 backdrop-blur-xl transition-[transform,border-color] duration-300 ease-out hover:border-white/20"
         style={{ ['--c' as string]: c }}
       >
         {/* brand-colour spotlight */}
@@ -57,7 +57,7 @@ function SocialCard({ s, i }: { s: Social; i: number }) {
           >
             <Icon size={30} />
           </span>
-          <span className="rounded-full border border-white/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-moon/55">{s.label}</span>
+          <span className="rounded-full border border-white/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-moon/70">{s.label}</span>
         </div>
 
         <div className="relative mt-8">
@@ -111,7 +111,7 @@ export function Socials() {
           ))}
         </div>
         <Reveal delay={200}>
-          <p className="mt-8 text-sm text-moon/40">
+          <p className="mt-8 text-sm text-moon/55">
             Milo’s channel doesn’t link an Instagram or Facebook account, so neither is listed here.
           </p>
         </Reveal>

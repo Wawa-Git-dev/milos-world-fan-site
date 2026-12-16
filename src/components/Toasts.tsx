@@ -18,7 +18,7 @@ export function Toasts() {
             <p className="text-sm font-extrabold">{t.title}</p>
             {t.body && <p className="mt-0.5 break-words text-[13px] text-moon/60">{t.body}</p>}
           </div>
-          <button type="button" onClick={() => dismiss(t.id)} aria-label="Dismiss notification" className="grid size-7 shrink-0 place-items-center rounded-full text-moon/50 hover:bg-white/10 hover:text-moon">
+          <button type="button" onClick={() => dismiss(t.id)} aria-label="Dismiss notification" className="grid size-7 shrink-0 place-items-center rounded-full text-moon/65 hover:bg-white/10 hover:text-moon">
             <CloseIcon size={14} />
           </button>
         </div>
